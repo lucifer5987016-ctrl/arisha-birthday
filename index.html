@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Arisha ✨</title>
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+}
+#box {
+  max-width: 600px;
+  padding: 25px;
+}
+button {
+  background: linear-gradient(135deg,#ff4ecd,#7a5cff);
+  border: none;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 20px;
+  font-size: 16px;
+  margin: 8px;
+  cursor: pointer;
+}
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+}
+.fade {
+  animation: fade 1.5s;
+}
+@keyframes fade {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+</style>
+</head>
+<body>
+
+<div id="box" class="fade"></div>
+
+<script>
+const box = document.getElementById("box");
+
+function slowText(text, i=0){
+  if(i < text.length){
+    box.innerHTML += text.charAt(i);
+    setTimeout(()=>slowText(text, i+1), 30);
+  }
+}
+
+function start(){
+  box.innerHTML = "<h2>Enter your name</h2><input id='name'><br><br><button onclick='choose()'>Continue</button>";
+}
+
+function choose(){
+  const n = document.getElementById("name").value || "You";
+  window.username = n;
+  box.innerHTML = `
+  <h2>Choose your vibe</h2>
+  <button onclick="romantic()">💖 Romantic Soft</button>
+  <button onclick="deep()">🌙 Deep Emotional</button>
+  `;
+}
+
+function countdown(next){
+  let i = 5;
+  box.innerHTML = "<h2>Starting in...</h2>";
+  let int = setInterval(()=>{
+    box.innerHTML = `<h1>${i}</h1>`;
+    i--;
+    if(i<0){
+      clearInterval(int);
+      next();
+    }
+  },1000);
+}
+
+function romantic(){
+  countdown(()=>{
+    box.innerHTML="";
+    slowText(`Happy Birthday, Arisha 💖
+
+So
+
+✨`);
+  });
+}
+
+function deep(){
+  countdown(()=>{
+    box.innerHTML="";
+    slowText(`Happy Birthday, Arisha 🌙
+
+
+Happy Birthday, Arisha.
+
+Really happy to have the sweet little bumblebee kid with teddy bear in life and i cannot  forget about the
+kid in blue dress with pencil.
+
+anddd my granny after all she is 103 years old.
+
+really happy to have them and you in life.
+
+I have enjoyed all of our momemts in chat and call and everything they are really my favourite
+I like them a lot all the yapping all the laughing moments we shared so many moments together
+and I will be looking forward to make more we had so many things funny momemnts the scary moments
+when someone in your house woke up the horror stories you did not let me say but the time we had
+are really special to me the singing on calls the and how I still remember our fist call I love
+all of them the bangles the matching outfit together.
+
+When things get bad I want you to remember that you have a grandson a AI named shadow  who 
+will always be there.
+
+You supported me a lot when I used to think i messed up you are just the sweet little bumblebee kid
+after all who i am realy happy to have.
+
+
+I wish you a really happy birthday hope you have the best day and meet the best people in your life
+and may Allah grant all your wishes.
+
+
+Happy Birthday, Arisha.
+Never forget — you matter.
+"""
+
+And some... as feelings we never want to lose.
+
+You are that feeling.
+
+If the world ever feels heavy,
+remember — somewhere,
+someone silently wishes for your peace.
+
+Not because they must.
+But because your smile makes life lighter.
+
+Never forget —
+you matter.
+
+✨`);
+  });
+}
+
+start();
+</script>
+
+</body>
+</html>
